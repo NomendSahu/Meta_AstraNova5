@@ -10,6 +10,11 @@ entrypoint: python api.py
 python_version: "3.10"
 dockerfile: Dockerfile
 inference_script: inference.py
+grader: graders/fraud_grader.py
+tasks:
+  - easy_phishing_detection
+  - medium_otp_fraud
+  - hard_investment_scam
 environment:
   API_BASE_URL: ${API_BASE_URL}
   MODEL_NAME: ${MODEL_NAME}
