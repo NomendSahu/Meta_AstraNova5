@@ -7,7 +7,6 @@ impersonating a bank executive and tricked into sharing OTP.
 Difficulty: Easy
 - Clear phone-based fraud pattern
 - Linear investigation flow
-- 2-3 tools needed
 """
 
 task = {
