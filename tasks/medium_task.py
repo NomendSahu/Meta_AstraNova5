@@ -7,7 +7,6 @@ Requires correlating phone, transaction, and device evidence.
 Difficulty: Medium
 - Multiple evidence sources needed
 - Requires correlating device + transaction data
-- 3-4 relevant tools needed
 """
 
 task = {
