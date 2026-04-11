@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional, Dict, Any
+import math
 
 class Observation(BaseModel):
     complaint_text: str
@@ -45,16 +46,22 @@ class Reward(BaseModel):
     @field_validator('value', mode='before')
     @classmethod
     def clamp_reward_value(cls, v):
-        """Automatically clamp reward value to strictly between 0.01 and 0.99 to avoid rounding to 0.00 or 1.00"""
+        """Clamp reward value to strictly between 0.01 and 0.99."""
         try:
             v = float(v)
-            # Clamp to valid range: strictly between 0 and 1 (using 0.01-0.99 to avoid rounding issues)
-            v = max(0.01, min(0.99, v))
-            # Ensure no rounding back to boundaries
-            if v == 0.0:
-                v = 0.01
-            if v == 1.0:
-                v = 0.99
-            return v
         except (ValueError, TypeError):
-            return 0.5  # Safe default if conversion fails
+            return 0.50
+        # Handle NaN
+        if v != v:
+            return 0.50
+        # Handle Inf
+        if math.isinf(v):
+            return 0.99 if v > 0 else 0.01
+        # Clamp to valid range
+        v = max(0.01, min(0.99, v))
+        # Final guard
+        if v <= 0.0:
+            v = 0.01
+        if v >= 1.0:
+            v = 0.99
+        return v
