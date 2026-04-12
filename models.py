@@ -15,10 +15,10 @@ MAX_REWARD = 0.09  # Hard cap per step (validator requirement)
 
 # Fraud type taxonomy
 FRAUD_TYPES = [
-    \"phishing\", \"vishing\", \"otp_fraud\", \"sim_swap\",
-    \"investment_scam\", \"crypto_fraud\", \"fake_loan_app\",
-    \"identity_theft\", \"advance_fee_fraud\", \"romance_scam\",
-    \"crypto_money_laundering\", \"ransomware_attack\"  # Expert-level types
+    "phishing", "vishing", "otp_fraud", "sim_swap",
+    "investment_scam", "crypto_fraud", "fake_loan_app",
+    "identity_theft", "advance_fee_fraud", "romance_scam",
+    "crypto_money_laundering", "ransomware_attack"
 ]
 
 # Risk levels (ordered for adjacent scoring)
@@ -26,49 +26,49 @@ RISK_LEVELS = ["low", "medium", "high", "critical"]
 
 # Recommended actions
 RECOMMENDED_ACTIONS = [
-    \"monitor\", \"alert_bank\", \"block_phone\", \"freeze_account\",
-    \"report_cybercrime\", \"seize_assets\", \"arrest_warrant\",
-    \"international_law_enforcement\"  # Expert-level action
+    "monitor", "alert_bank", "block_phone", "freeze_account",
+    "report_cybercrime", "seize_assets", "arrest_warrant",
+    "international_law_enforcement"  # Expert-level action
 ]
 
 # Available investigation tools
 INVESTIGATION_TOOLS = [
-    \"lookup_phone_reputation\",
-    \"trace_transaction\",
-    \"ip_geolocation\",
-    \"domain_whois\",
-    \"check_previous_reports\",
-    \"analyze_fraud_network\",
-    \"device_fingerprint\",
-    \"bank_bin_lookup\",
+    "lookup_phone_reputation",
+    "trace_transaction",
+    "ip_geolocation",
+    "domain_whois",
+    "check_previous_reports",
+    "analyze_fraud_network",
+    "device_fingerprint",
+    "bank_bin_lookup",
     # Expert-level tools
-    \"trace_crypto_transaction\",
-    \"analyze_blockchain\",
-    \"check_shell_company\",
-    \"trace_ransomware_connection\",
-    \"international_cooperation_check\",
-    \"analyze_malware_sample\",
-    \"trace_c2_infrastructure\",
-    \"analyze_spearphishing_email\",
-    \"check_data_exfiltration\",
-    \"analyze_lateral_movement\",
-    \"threat_intelligence_lookup\"
+    "trace_crypto_transaction",
+    "analyze_blockchain",
+    "check_shell_company",
+    "trace_ransomware_connection",
+    "international_cooperation_check",
+    "analyze_malware_sample",
+    "trace_c2_infrastructure",
+    "analyze_spearphishing_email",
+    "check_data_exfiltration",
+    "analyze_lateral_movement",
+    "threat_intelligence_lookup"
 ]
 
 # Fraud type similarity groups for partial credit
 FRAUD_TYPE_SIMILARITY = {
-    \"phishing\": [\"vishing\", \"identity_theft\"],
-    \"vishing\": [\"phishing\", \"identity_theft\"],
-    \"otp_fraud\": [\"sim_swap\", \"identity_theft\"],
-    \"sim_swap\": [\"otp_fraud\", \"identity_theft\"],
-    \"investment_scam\": [\"advance_fee_fraud\", \"crypto_fraud\"],
-    \"crypto_fraud\": [\"investment_scam\", \"advance_fee_fraud\", \"crypto_money_laundering\"],
-    \"fake_loan_app\": [\"advance_fee_fraud\", \"phishing\"],
-    \"identity_theft\": [\"phishing\", \"sim_swap\"],
-    \"advance_fee_fraud\": [\"investment_scam\", \"fake_loan_app\"],
-    \"romance_scam\": [\"advance_fee_fraud\", \"investment_scam\"],
-    \"crypto_money_laundering\": [\"crypto_fraud\", \"investment_scam\"],
-    \"ransomware_attack\": [\"identity_theft\", \"crypto_fraud\"],
+    "phishing": ["vishing", "identity_theft"],
+    "vishing": ["phishing", "identity_theft"],
+    "otp_fraud": ["sim_swap", "identity_theft"],
+    "sim_swap": ["otp_fraud", "identity_theft"],
+    "investment_scam": ["advance_fee_fraud", "crypto_fraud"],
+    "crypto_fraud": ["investment_scam", "advance_fee_fraud", "crypto_money_laundering"],
+    "fake_loan_app": ["advance_fee_fraud", "phishing"],
+    "identity_theft": ["phishing", "sim_swap"],
+    "advance_fee_fraud": ["investment_scam", "fake_loan_app"],
+    "romance_scam": ["advance_fee_fraud", "investment_scam"],
+    "crypto_money_laundering": ["crypto_fraud", "investment_scam"],
+    "ransomware_attack": ["identity_theft", "crypto_fraud"],
 }
 
 # ============================================================================
