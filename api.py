@@ -49,18 +49,18 @@ async def validation_handler(request, exc):
 MODEL_NAME = os.getenv("MODEL_NAME", "meta-llama/Llama-3.1-8B-Instruct")
 
 TASKS = {
-    \"easy_phishing_link\": easy_task.task,
-    \"easy_vishing_call\": easy_task_2.task,
-    \"medium_otp_fraud\": medium_task.task,
-    \"medium_sim_swap\": medium_task_2.task,
-    \"hard_investment_scam\": hard_task.task,
-    \"hard_crypto_laundering\": hard_task_2.task,
-    \"expert_crypto_laundering\": expert_task_1.task,
-    \"expert_ransomware_attribution\": expert_task_2.task,
+    "easy_phishing_link": easy_task.task,
+    "easy_vishing_call": easy_task_2.task,
+    "medium_otp_fraud": medium_task.task,
+    "medium_sim_swap": medium_task_2.task,
+    "hard_investment_scam": hard_task.task,
+    "hard_crypto_laundering": hard_task_2.task,
+    "expert_crypto_laundering": expert_task_1.task,
+    "expert_ransomware_attribution": expert_task_2.task,
     # Aliases for backward compatibility
-    \"easy\": easy_task.task,
-    \"medium\": medium_task.task,
-    \"hard\": hard_task.task,
+    "easy": easy_task.task,
+    "medium": medium_task.task,
+    "hard": hard_task.task,
 }
 
 env_instance = None
