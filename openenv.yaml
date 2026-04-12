@@ -1,18 +1,21 @@
 name: cybercrime-openenv
 version: 2.0.0
 description: >
-  Autonomous RL environment for cybercrime investigation and triage.
-  Features 8 investigation tools, evidence chain mechanics, multi-dimensional
-  grading with partial credit, and 6 tasks across 3 difficulty levels.
+  Advanced autonomous RL environment for cybercrime investigation featuring
+  multi-agent collaboration, visual evidence analysis, and expert-level tasks.
+  Includes 19+ investigation tools, evidence chain mechanics, multi-dimensional
+  grading with partial credit, and 8 tasks across 4 difficulty levels.
 tags:
   - openenv
   - rl
   - cybercrime
   - investigation
   - fraud-detection
+  - multi-agent
+  - visual-evidence
 runtime: python
 entrypoint: python api.py
-python_version: "3.10"
+python_version: \"3.10\"
 dockerfile: Dockerfile
 inference_script: inference.py
 grader: graders/fraud_grader.py
@@ -23,12 +26,14 @@ tasks:
   - medium_sim_swap
   - hard_investment_scam
   - hard_crypto_laundering
+  - expert_crypto_laundering
+  - expert_ransomware_attribution
 environment:
   API_BASE_URL: ${API_BASE_URL}
   MODEL_NAME: ${MODEL_NAME}
   HF_TOKEN: ${HF_TOKEN}
 features:
-  - 8 investigation tools with structured JSON evidence
+  - 19+ investigation tools including advanced blockchain & malware analysis
   - Evidence chain mechanics (tools unlock new leads)
   - Multi-dimensional grading (classification, risk, action, evidence, efficiency)
   - Partial credit scoring for related fraud types
@@ -36,3 +41,7 @@ features:
   - Contradiction detection requiring critical analysis
   - Dense reward shaping with relevance-based signals
   - Task randomization to prevent memorization
+  - Multi-agent collaboration mode with role specialization
+  - Visual evidence artifacts (screenshots, diagrams, forensic visualizations)
+  - Comprehensive evaluation dashboard with heatmaps and expert comparison
+  - Expert-level tasks requiring 15+ step investigations
