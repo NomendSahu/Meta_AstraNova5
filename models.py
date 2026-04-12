@@ -1,8 +1,5 @@
 """
 CyberCrime Investigation Environment - Data Models
-
-Rich, typed Pydantic models for observations, actions, rewards, and evidence.
-Designed for realistic cybercrime triage workflows.
 """
 
 from pydantic import BaseModel, Field, field_validator
@@ -147,3 +144,4 @@ class Reward(BaseModel):
         if v >= 1.0:
             v = MAX_REWARD
         return round(v, 4)
+
